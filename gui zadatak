@@ -1,0 +1,52 @@
+package Projekt;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.Random;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        JFrame prozor = new JFrame("Sta da radim danas?");
+        prozor.setSize(400, 300);
+        prozor.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        prozor.setLayout(new FlowLayout());
+
+        JLabel naslov = new JLabel("Dosadno ti je?");
+        naslov.setFont(new Font("Arial", Font.BOLD, 22));
+
+        JLabel rezultat = new JLabel("Klikni dugme za ideju!");
+        rezultat.setFont(new Font("Arial", Font.PLAIN, 16));
+
+        JButton dugme = new JButton("Iznenadi me!");
+
+        String[] aktivnosti = {
+            "Pogledaj neki film",
+            "Prosetaj 20 minuta",
+            "Poslusaj omiljenu muziku",
+            "Napravi nesto ukusno",
+            "Igraj neku igricu",
+            "Nauci nesto novo",
+            "Pozovi prijatelja",
+            "Podji napolje"
+        };
+
+        Random random = new Random();
+
+        dugme.addActionListener(e -> {
+            int broj = random.nextInt(aktivnosti.length);
+            rezultat.setText(aktivnosti[broj]);
+        });
+
+        prozor.add(naslov);
+        prozor.add(rezultat);
+        prozor.add(dugme);
+
+        prozor.setLocationRelativeTo(null);
+        prozor.setVisible(true);
+    }
+}
+module SkoIa {
+    requires java.desktop;
+}
